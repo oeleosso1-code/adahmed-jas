@@ -1,0 +1,6 @@
+{
+  "name": "RONAN v18 Architect Studio",
+  "description": "Autonomous AI & multi-stage Minecraft architectural builder studio for Royal Empire RONAN v18.0 with live internet schematic fetching, 3D stage playback, and plugin export.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

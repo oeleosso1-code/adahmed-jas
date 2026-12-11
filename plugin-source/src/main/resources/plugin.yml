@@ -1,0 +1,24 @@
+name: RoyalEmpireRONAN
+version: 18.0.0
+main: com.royalempire.ronan.core.RoyalEmpirePlugin
+api-version: '26.3'
+author: SajjadAhmed
+description: Royal Empire RONAN v18.0 - Java 25 AI Multi-Layer Architect (.schem/.litematic), Spatial Terrain Alignment, and Open-World Justice
+softdepend: [Geyser-Spigot, floodgate, Citizens]
+
+commands:
+  ronan:
+    description: RONAN v18 AI Architect, 4-stage builder, 20 Hex ranks, bounty justice, and compass portal
+    usage: /ronan <open|rank|ranks|uuid|wanted|capture|ai|build|autobuild|preview|confirm|cancelpreview|search|fetch|import|schematics|buildfile|buildstatus|pausebuild|resumebuild|turbo|undo|brain|keys|switchkey|investigate|rollback>
+    aliases: [re, empire]
+
+permissions:
+  ronan.admin:
+    description: Full RONAN administration, AI building, and schematic execution permissions
+    default: op
+  ronan.architect.import:
+    description: Permission to search and import verified online schematics
+    default: op
+  ronan.hunter:
+    description: Criminal Hunter rank and bounty capture rewards
+    default: false

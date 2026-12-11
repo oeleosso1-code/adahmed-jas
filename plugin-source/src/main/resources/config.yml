@@ -1,0 +1,91 @@
+# Royal Empire RONAN v18.0 - Paper 26.3 / Java 25 / Geyser + Floodgate + optional Citizens
+# API secrets are intentionally NEVER stored in this file.
+
+ai:
+  enabled: true
+  provider: "OpenAI"
+  model: "gpt-5.4-mini"
+  active_key_index: 1
+  auto_failover: true
+  # Set these at the host/systemd/container environment level only:
+  #   RONAN_OPENAI_PRIMARY_KEY
+  #   RONAN_OPENAI_SECONDARY_KEY
+  # Values are read exclusively from System.getenv and never written to disk.
+
+security:
+  command_cooldown_ms: 400
+  architect_cooldown_ms: 1500
+  strict_dns_ssrf_check: true
+  enforce_inventory_holder_auth: true
+
+ronan:
+  enabled: true
+  follow_nearest_player: true
+  auto_respond_to_alerts: true
+  progressive_discipline: true
+  item_scanner_enabled: true
+  speed_radar_enabled: true
+  npc_protection_enabled: true
+  safe_spawn_pvp: true
+  safe_spawn_radius: 12.0
+  xp_enabled: true
+  suspicious_actions_per_10s: 35
+  max_blocks_per_op: 65536
+  blocks_per_tick: 180
+
+architect:
+  enabled: true
+  online_search: true
+  # Supports Sponge Schematic v2/v3 (.schem) AND Litematica (.litematic)
+  supports_schem: true
+  supports_litematic: true
+  default_preview_before_build: true
+  preview_duration_seconds: 120
+  auto_rotate_to_player: true
+  terrain_snap_pillars: true
+  max_pillar_depth: 24
+  max_download_bytes: 33554432
+  max_blocks_per_build: 500000
+  max_dimension: 256
+  max_queue: 6
+  blocks_per_tick: 240
+  max_blocks_per_tick: 520
+  turbo_blocks_per_tick: 900
+  turbo_mode_default: false
+  pause_tps_below: 17.2
+  pause_average_tick_ms_above: 45.0
+  # Safe non-destructive default: places into replaceable air/foliage without overwriting existing buildings.
+  allow_replace_mode: false
+  place_air: false
+
+jail:
+  x: 0.5
+  y: 100.0
+  z: 0.5
+  radius: 6.0
+
+exile:
+  x: 12000.0
+  y: 90.0
+  z: 12000.0
+
+# Set this to the single trusted account UUID. No automatic emperor promotion.
+emperor:
+  uuid: ""
+
+justice:
+  wanted_duration_seconds: 1800
+  capture_distance_blocks: 6
+  hunter_xp_base: 100
+  capture_jail_minutes: 3
+  capture_cooldown_seconds: 10
+  require_line_of_sight: true
+  reward_pool: "strong_random"
+
+ronan_npc:
+  provider: "Citizens"
+  npc_type: "PLAYER"
+  retarget_interval_ticks: 40
+  protect_players_radius: 24
+  attack_cooldown_ticks: 20
+  requires_citizens: true
